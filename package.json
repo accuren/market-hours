@@ -1,0 +1,33 @@
+{
+  "name": "@accuren/market-hours",
+  "version": "0.1.0",
+  "description": "Exchange sessions, oracle staleness, and weekend exposure \u2014 for positions that trade 24/7 against a market that does not.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "market-hours",
+    "nyse",
+    "trading-calendar",
+    "liquidation",
+    "oracle-staleness"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/accuren/market-hours.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@11.8.0"
+}
