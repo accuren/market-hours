@@ -39,8 +39,18 @@ humanise(e.sinceClose);  // "50h 14m"
 
 Sessions come from the exchange's own wall clock via `Intl`, with a binary
 search over UTC, so daylight saving is correct without shipping a timezone
-database. `NYSE` is provided; supply your own `SessionSpec` with holidays and
-early closes for anything else.
+database. `NYSE` is provided as a bare session, which means it has **no holidays in it**
+and is quietly wrong on about ten days a year. Use `nyseCalendar(2026, 2027)`
+for anything that matters:
+
+- `usMarketHolidays(year)` — the real calendar, computed. Good Friday follows
+  Easter, fixed dates shift for weekends, and New Year's Day is the exception
+  that is never observed in the old year.
+- `usMarketEarlyCloses(year)` — the 13:00 half days, and never a day that is
+  already fully closed.
+- `nyseCalendar(...years)` — a `SessionSpec` with both applied.
+
+Supply your own `SessionSpec` for any other exchange.
 
 MIT.
 

@@ -27,7 +27,16 @@ export type SessionSpec = {
   readonly earlyCloses?: Readonly<Record<string, string>>;
 };
 
-/** NYSE and Nasdaq: 09:30–16:00 New York, Monday to Friday. */
+export * from "./holidays.ts";
+
+import { usMarketEarlyCloses, usMarketHolidays } from "./holidays.ts";
+
+/**
+ * NYSE and Nasdaq: 09:30–16:00 New York, Monday to Friday.
+ *
+ * The bare spec has no holidays in it, so it is wrong on about ten days a
+ * year. Use `nyseCalendar()` for anything that matters.
+ */
 export const NYSE: SessionSpec = {
   timeZone: "America/New_York",
   open: "09:30",
@@ -35,6 +44,23 @@ export const NYSE: SessionSpec = {
   tradingDays: [1, 2, 3, 4, 5],
   holidays: [],
 };
+
+/**
+ * NYSE with the real calendar for the years you name.
+ *
+ * ```ts
+ * const spec = nyseCalendar(2026, 2027);
+ * isOpen(new Date("2026-12-25T15:00:00Z"), spec); // false
+ * ```
+ */
+export function nyseCalendar(...years: number[]): SessionSpec {
+  const span = years.length ? years : [new Date().getUTCFullYear()];
+  return {
+    ...NYSE,
+    holidays: span.flatMap((y) => usMarketHolidays(y).map((h) => h.date)).sort(),
+    earlyCloses: Object.assign({}, ...span.map(usMarketEarlyCloses)),
+  };
+}
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
